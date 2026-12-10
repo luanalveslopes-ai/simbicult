@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#0d4828">
   <title>Simbicult | Literatura brasileira</title>
   <link rel="icon" href="simbolo.webp">
-  <link rel="stylesheet" href="style.css?v=76d71218">
+  <link rel="stylesheet" href="style.css?v=ef2642b8">
   <script src="conteudo.js" defer></script>
-  <script src="site.js?v=15a227d8" defer></script>
+  <script src="site.js?v=81157151" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -118,10 +118,10 @@
       </div>
 
       <section id="sobre" class="about" aria-labelledby="titulo-sobre">
-        <div class="wrap team">
+        <div class="team">
           <div class="team-intro">
             <h2 id="titulo-sobre" data-reveal-heading>Quem somos nós?</h2>
-            <p>Somos um projeto cultural dedicado à literatura brasileira.</p>
+            <button id="team-toggle" class="button" type="button" aria-expanded="false" aria-controls="perfil-luan perfil-franz perfil-gab" hidden>Clique e conheça quem faz o Simbicult</button>
           </div>
           <ul class="team-list">
             <li class="team-member">
@@ -129,7 +129,7 @@
                 <div class="team-portrait">
                   <img src="assets/equipe-luan-lopes.jpg" alt="" width="640" height="960" loading="lazy" decoding="async">
                 </div>
-                <figcaption class="team-profile">
+                <figcaption class="team-profile" id="perfil-luan">
                   <h3>Luan Lopes</h3>
                   <p>Diretor Criativo e Fundador</p>
                 </figcaption>
@@ -140,7 +140,7 @@
                 <div class="team-portrait">
                   <img src="assets/equipe-franz-dmitri.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
                 </div>
-                <figcaption class="team-profile">
+                <figcaption class="team-profile" id="perfil-franz">
                   <h3>Franz Dmitri</h3>
                   <p>Diretor Redator e Fundador</p>
                 </figcaption>
@@ -151,14 +151,17 @@
                 <div class="team-portrait">
                   <img src="assets/equipe-gab.jpg" alt="" width="641" height="960" loading="lazy" decoding="async">
                 </div>
-                <figcaption class="team-profile">
+                <figcaption class="team-profile" id="perfil-gab">
                   <h3>Gab</h3>
                   <p>Produtore Executive</p>
                 </figcaption>
               </figure>
             </li>
           </ul>
-          <a class="text-link" href="contato.html">Falar sobre parcerias culturais</a>
+          <div class="wrap team-meta">
+            <p>Somos um projeto cultural dedicado à literatura brasileira.</p>
+            <a class="text-link" href="contato.html">Falar sobre parcerias culturais</a>
+          </div>
         </div>
       </section>
 
@@ -175,10 +178,6 @@
               <p>É o <a href="#livreto">livreto trimestral</a> do Simbicult, dedicado à literatura brasileira. Cada edição vem com um marca-página.</p>
             </details>
             <details>
-              <summary>Onde acompanho minha leitura?<span class="faq-icon" aria-hidden="true"></span></summary>
-              <p>Acesse <a href="entrar.html">Entrar</a> para abrir seu diário de leitura. O progresso fica salvo na sua conta.</p>
-            </details>
-            <details>
               <summary>Como acompanho as novidades?<span class="faq-icon" aria-hidden="true"></span></summary>
               <p>Veja no cartão da <a href="#newsletter">Newsletter</a> quando as inscrições estiverem abertas.</p>
             </details>
@@ -193,7 +192,6 @@
       <section class="partners" aria-labelledby="titulo-parceiros">
         <div class="wrap">
           <h2 id="titulo-parceiros" data-reveal-heading>Parceiros do Simbicult</h2>
-          <p class="note">Espaços reservados para os parceiros do projeto.</p>
         </div>
         <div class="partners-strip">
           <div class="partners-track">
