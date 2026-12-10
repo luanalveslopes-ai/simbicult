@@ -180,17 +180,14 @@ if (homeNewsletter && location.protocol !== 'file:') {
   });
 }
 
-const teamToggle = byId('team-toggle');
-if (teamToggle) {
-  const profiles = [...document.querySelectorAll('.team-profile')];
-  const openLabel = teamToggle.textContent;
-  profiles.forEach(profile => { profile.hidden = true; });
-  teamToggle.hidden = false;
-  teamToggle.addEventListener('click', () => {
-    const expanded = teamToggle.getAttribute('aria-expanded') === 'false';
-    teamToggle.setAttribute('aria-expanded', String(expanded));
-    profiles.forEach(profile => { profile.hidden = !expanded; });
-    teamToggle.textContent = expanded ? 'Ocultar equipe' : openLabel;
+const profileToggles = document.querySelectorAll('.team-profile-toggle');
+for (const toggle of profileToggles) {
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'false';
+    for (const profileToggle of profileToggles) {
+      profileToggle.setAttribute('aria-expanded', String(expanded && profileToggle === toggle));
+    }
   });
 }
 
