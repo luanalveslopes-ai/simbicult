@@ -81,7 +81,7 @@ h3 { font-size: var(--text-emphasis); margin-block-start: 1.45rem; }
   gap: 0 clamp(8px, 1.25vw, 20px);
   min-block-size: var(--nav-height);
 }
-.about, .faq-section, .support { inline-size: var(--panel-width); margin-inline: auto; }
+.faq-section, .support { inline-size: var(--panel-width); margin-inline: auto; }
 .footer {
   color: var(--vanilla);
   background: var(--forest);
@@ -432,9 +432,16 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 .note { font-size: var(--text-small); }
 
 .about, .faq-section { margin-block-end: clamp(24px, 4vw, 58px); }
+.about {
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  background: var(--vanilla);
+  color: var(--forest);
+}
 .faq-section { background: var(--ink); color: var(--vanilla); }
 .team {
   --team-photo-height: clamp(13rem, 28vw, 26rem);
+  inline-size: var(--panel-width);
+  margin-inline: auto;
   text-align: center;
 }
 .team-intro {
@@ -456,33 +463,24 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 .team-member { min-inline-size: 0; }
 .team-card {
   position: relative;
-  --portrait-film: var(--tangerine);
-  --portrait-film-opacity: .14;
+  --profile-background: var(--forest);
+  --profile-text: var(--vanilla);
   --portrait-position: center 40%;
 }
 .team-member:nth-child(2) .team-card {
-  --portrait-film: var(--solar);
-  --portrait-film-opacity: .28;
+  --profile-background: var(--solar);
+  --profile-text: var(--forest);
   --portrait-position: center;
 }
 .team-member:nth-child(3) .team-card {
-  --portrait-film: var(--forest);
-  --portrait-film-opacity: .48;
+  --profile-background: var(--tangerine);
+  --profile-text: var(--coral);
   --portrait-position: center 24%;
 }
 .team-portrait {
   position: relative;
   block-size: var(--team-photo-height);
   overflow: clip;
-  background: var(--portrait-film);
-}
-.team-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--portrait-film);
-  opacity: var(--portrait-film-opacity);
-  pointer-events: none;
 }
 .team-portrait img {
   position: absolute;
@@ -499,15 +497,15 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   border: 0;
   background: transparent;
 }
-.team-profile-toggle:focus-visible { outline: 3px solid var(--vanilla); outline-offset: -5px; }
+.team-profile-toggle:focus-visible { z-index: 1; outline: 3px solid var(--vanilla); outline-offset: -5px; }
 .team-profile { padding: .85rem .45rem; overflow-wrap: anywhere; }
 .team-profile-toggle:not([hidden]) + .team-profile {
   position: absolute;
   inset: 0;
   display: grid;
   align-content: center;
-  background: color-mix(in srgb, var(--forest) 74%, transparent);
-  color: var(--vanilla);
+  background: var(--profile-background);
+  color: var(--profile-text);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
