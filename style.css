@@ -7,7 +7,6 @@
   --solar: #fc9411;
   --gold: #e6d2a2;
   --vanilla: #f7e7d7;
-  --coral-text: color-mix(in srgb, var(--tangerine) 25%, var(--ink));
   --rule: color-mix(in srgb, var(--forest) 60%, var(--vanilla));
   --site-gutter: clamp(16px, 2.7vw, 42px);
   --site-width: 1560px;
@@ -151,7 +150,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-of
   z-index: 1;
   padding-block-end: clamp(1.25rem, 3vw, 2.5rem);
   background: var(--coral);
-  color: var(--coral-text);
+  color: var(--tangerine);
 }
 .slogan {
   --hero-inset: clamp(12px, 1.6vw, 24px);
@@ -203,7 +202,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-of
 .slogan-interacao { --word-background: var(--forest); --word-color: var(--vanilla); }
 .slogan-vital { --word-background: var(--solar); --lane-speed: 7.9s; --lane-phase: -1.2s; }
 .slogan-entre { --word-background: var(--tangerine); --word-color: var(--vanilla); --lane-speed: 8.15s; --lane-phase: -6.1s; }
-.slogan-narrativas { --word-background: var(--coral); --word-color: var(--coral-text); --lane-speed: 7.2s; --lane-phase: -6.6s; }
+.slogan-narrativas { --word-background: var(--coral); --word-color: var(--tangerine); --lane-speed: 7.2s; --lane-phase: -6.6s; }
 @keyframes passar-palavra {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -252,7 +251,7 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 }
 .manifesto-copy { grid-column: 2; max-inline-size: 37rem; margin-inline: auto; text-align: center; }
 .manifesto-copy p { max-inline-size: 42ch; margin: 0 auto 1.15rem; }
-.manifesto .button { background: var(--coral); color: var(--coral-text); border-color: transparent; }
+.manifesto .button { background: var(--coral); color: var(--tangerine); border-color: transparent; }
 .manifesto .button:hover { background: var(--vanilla); color: var(--forest); }
 .manifesto-pieces {
   --piece-edge: calc(var(--site-gutter) + var(--brand-rectangle-width) / 2);
