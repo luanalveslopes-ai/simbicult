@@ -559,10 +559,22 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   min-block-size: 12rem;
   padding: clamp(1.25rem, 3vw, 2.25rem);
   scroll-snap-align: start;
+  background: var(--forest);
+  color: var(--vanilla);
+}
+.testimonial:nth-child(3n + 2) { background: var(--solar); color: var(--forest); }
+.testimonial:nth-child(3n) {
+  border: 1px solid var(--rule);
+  background: var(--vanilla);
+  color: var(--forest);
 }
 .testimonial blockquote { margin: 0; font-size: var(--text-emphasis); }
+.testimonial figcaption { font-size: var(--text-small); font-weight: var(--weight-bold); }
+.testimonial:nth-child(3n + 2) .testimonial-person,
+.testimonial:nth-child(3n) .testimonial-person { background: var(--forest); color: var(--vanilla); }
 .testimonial-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: .8rem;
