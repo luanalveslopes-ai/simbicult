@@ -1,0 +1,286 @@
+'use strict';
+
+const byId = id => document.getElementById(id);
+const config = window.SIMBICULT;
+
+async function requestSimbicult(path, data) {
+  const options = data === undefined ? {} : {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  };
+  const response = await fetch('/api/' + path, { ...options, cache: 'no-store' });
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('O serviço do Simbicult está indisponível.');
+  }
+  const result = await response.json();
+  if (response.ok) return result;
+  throw Object.assign(new Error(result.error || 'Não foi possível concluir. Tente novamente.'), { status: response.status });
+}
+
+const indexGrid = document.querySelector('.index-grid');
+if (indexGrid) {
+  function revealCard(hash) {
+    const card = byId(hash.slice(1));
+    if (card?.matches('details.index-card')) card.open = true;
+  }
+  revealCard(location.hash);
+  window.addEventListener('hashchange', () => revealCard(location.hash));
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealCard(link.hash);
+  });
+}
+const manifestoPieces = byId('manifesto-pieces');
+if (manifestoPieces) {
+  const pieces = [...manifestoPieces.querySelectorAll('.manifesto-piece')];
+  const root = document.documentElement;
+  const clamp = (value, limit) => Math.max(0, Math.min(value, limit));
+  let drag = null;
+  let dragFrame = 0;
+
+  function placePiece(piece, left, top) {
+    piece.style.left = clamp(left, root.clientWidth - piece.offsetWidth) + 'px';
+    piece.style.top = clamp(top, root.scrollHeight - piece.offsetHeight) + 'px';
+  }
+
+  function liftPiece(piece, bounds) {
+    if (piece.classList.contains('is-placed')) return;
+    piece.classList.add('is-placed');
+    document.body.append(piece);
+    placePiece(piece, bounds.left + window.scrollX, bounds.top + window.scrollY);
+  }
+
+  function scheduleDrag() {
+    if (drag && !dragFrame) dragFrame = requestAnimationFrame(updateDrag);
+  }
+
+  function updateDrag() {
+    dragFrame = 0;
+    if (!drag) return;
+    const previousScroll = window.scrollY;
+    const edge = Math.min(72, window.innerHeight / 4);
+    const scrollAmount = drag.y < edge
+      ? -Math.min(18, (edge - drag.y) * .28)
+      : Math.min(18, Math.max(0, (drag.y - window.innerHeight + edge) * .28));
+    if (scrollAmount) window.scrollBy({ top: scrollAmount, behavior: 'instant' });
+    placePiece(drag.piece, drag.x + window.scrollX - drag.offsetX, drag.y + window.scrollY - drag.offsetY);
+    if (window.scrollY !== previousScroll) scheduleDrag();
+  }
+
+  function endDrag() {
+    if (!drag) return;
+    drag.piece.classList.remove('is-dragging');
+    drag = null;
+  }
+
+  const steps = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  for (const piece of pieces) {
+    piece.disabled = false;
+    piece.addEventListener('pointerdown', event => {
+      if (drag || !event.isPrimary || event.button !== 0) return;
+      const bounds = piece.getBoundingClientRect();
+      event.preventDefault();
+      liftPiece(piece, bounds);
+      piece.classList.add('is-pointer-focused');
+      piece.focus({ preventScroll: true });
+      piece.classList.add('is-dragging');
+      piece.setPointerCapture(event.pointerId);
+      drag = {
+        piece, id: event.pointerId, x: event.clientX, y: event.clientY,
+        offsetX: event.clientX - bounds.left, offsetY: event.clientY - bounds.top
+      };
+    });
+    piece.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      scheduleDrag();
+    });
+    piece.addEventListener('pointerup', event => {
+      if (drag?.id !== event.pointerId) return;
+      placePiece(piece, event.clientX + window.scrollX - drag.offsetX, event.clientY + window.scrollY - drag.offsetY);
+      endDrag();
+    });
+    for (const eventName of ['pointercancel', 'lostpointercapture']) {
+      piece.addEventListener(eventName, event => { if (drag?.id === event.pointerId) endDrag(); });
+    }
+    piece.addEventListener('blur', () => piece.classList.remove('is-pointer-focused'));
+    piece.addEventListener('keydown', event => {
+      piece.classList.remove('is-pointer-focused');
+      if (event.key === 'Escape' && piece.classList.contains('is-placed')) {
+        event.preventDefault();
+        if (drag?.piece === piece) endDrag();
+        piece.classList.remove('is-placed');
+        piece.style.left = '';
+        piece.style.top = '';
+        manifestoPieces.append(piece);
+        piece.focus();
+        return;
+      }
+      const direction = steps[event.key];
+      if (!direction || drag) return;
+      event.preventDefault();
+      const bounds = piece.getBoundingClientRect();
+      const step = event.shiftKey ? 36 : 12;
+      liftPiece(piece, bounds);
+      placePiece(piece, bounds.left + window.scrollX + direction[0] * step, bounds.top + window.scrollY + direction[1] * step);
+      piece.focus({ preventScroll: true });
+      piece.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+    });
+  }
+  window.addEventListener('scroll', scheduleDrag, { passive: true });
+  window.addEventListener('resize', () => {
+    for (const piece of pieces) {
+      if (piece.classList.contains('is-placed')) placePiece(piece, parseFloat(piece.style.left), parseFloat(piece.style.top));
+    }
+  });
+}
+
+const homeNewsletter = byId('home-newsletter');
+if (homeNewsletter && location.protocol !== 'file:') {
+  requestSimbicult('session').then(() => {
+    homeNewsletter.hidden = false;
+    byId('newsletter-offline').hidden = true;
+  }).catch(() => {
+    byId('newsletter-offline').textContent = 'As inscrições para a newsletter ainda não estão abertas.';
+  });
+  homeNewsletter.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = homeNewsletter.querySelector('button');
+    const status = byId('newsletter-status');
+    button.disabled = true;
+    status.textContent = 'Registrando seu e-mail…';
+    try {
+      await requestSimbicult('newsletter', { email: byId('newsletter-email').value });
+      homeNewsletter.reset();
+      status.textContent = 'E-mail registrado nesta prévia. O envio das edições ainda não está ativo.';
+    } catch (error) {
+      status.textContent = error.status ? error.message : 'Não conseguimos registrar seu e-mail. Tente novamente.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+const menuToggle = document.querySelector('.menu-toggle');
+const menu = byId('menu-principal');
+if (menuToggle && menu) {
+  const setMenuOpen = open => menuToggle.setAttribute('aria-expanded', String(open));
+  const menuIsOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.hidden = false;
+  menuToggle.addEventListener('click', () => setMenuOpen(!menuIsOpen()));
+  menu.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || !menuIsOpen()) return;
+    setMenuOpen(false);
+    if (link.hash && link.pathname === location.pathname) {
+      const target = byId(decodeURIComponent(link.hash.slice(1)));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    }
+  });
+  menuToggle.closest('.header').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menuIsOpen()) return;
+    setMenuOpen(false);
+    menuToggle.focus();
+  });
+}
+
+function httpsURL(raw, host) {
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'https:' && !url.username && !url.password && (!host || url.hostname === host)) {
+      return url.href;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+const invite = httpsURL(config.groupInviteUrl, 'chat.whatsapp.com');
+const subscription = httpsURL(config.subscriptionUrl);
+const catarse = httpsURL(config.catarseUrl, 'www.catarse.me') || httpsURL(config.catarseUrl, 'catarse.me');
+const email = String(config.contactEmail || '').trim();
+const contactURL = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email) ? 'mailto:' + email : '';
+
+function activateLinks(name, url) {
+  if (!url) return;
+  for (const link of document.querySelectorAll('[data-link="' + name + '"]')) {
+    link.href = url;
+    link.hidden = false;
+  }
+  for (const note of document.querySelectorAll('[data-pending="' + name + '"]')) {
+    note.hidden = true;
+  }
+}
+
+activateLinks('club', invite);
+activateLinks('subscription', subscription);
+activateLinks('catarse', catarse);
+activateLinks('email', contactURL);
+
+const newsletter = byId('newsletter-modal');
+const settings = config.newsletterForm || {};
+const newsletterAction = httpsURL(settings.action);
+if (newsletter && newsletterAction && settings.nameField && settings.emailField) {
+  const form = byId('newsletter-form');
+  form.action = newsletterAction;
+  byId('news-name').name = settings.nameField;
+  byId('news-email').name = settings.emailField;
+  byId('consent').name = settings.consentField || 'newsletter_consent';
+  byId('consent').value = 'yes';
+  byId('news-submit').disabled = false;
+  byId('news-status').hidden = true;
+  byId('contact-news').hidden = false;
+
+  document.querySelector('[data-news]').addEventListener('click', () => newsletter.showModal());
+  newsletter.querySelector('[data-close]').addEventListener('click', () => newsletter.close());
+}
+
+const contactEmail = byId('contact-email');
+if (contactEmail && contactURL) {
+  contactEmail.href = contactURL;
+  contactEmail.hidden = false;
+}
+const contactGroup = byId('contact-group');
+if (contactGroup && invite) {
+  contactGroup.href = invite;
+  contactGroup.hidden = false;
+}
+
+const pixDetails = byId('pix-details');
+const pix = config.pix || {};
+const pixCode = String(pix.code || '').trim();
+const recipient = String(pix.recipient || '').trim();
+if (pixDetails && pixCode && recipient) {
+  const code = byId('pix-code');
+  const status = byId('pix-status');
+  code.value = pixCode;
+  byId('pix-recipient').textContent = 'Recebedor: ' + recipient;
+  pixDetails.hidden = false;
+  document.querySelector('[data-pending="pix"]').hidden = true;
+
+  const qrPath = String(pix.qrPath || '');
+  if (/^assets\/[\w-]+\.(png|webp|jpe?g)$/i.test(qrPath)) {
+    const qr = byId('pix-qr');
+    qr.addEventListener('load', () => { qr.hidden = false; }, { once: true });
+    qr.src = qrPath;
+  }
+
+  byId('copy-pix').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pixCode);
+      status.textContent = 'Código Pix copiado.';
+    } catch {
+      code.focus();
+      code.select();
+      status.textContent = 'Código selecionado. Use a opção Copiar do seu aparelho.';
+    }
+  });
+}
