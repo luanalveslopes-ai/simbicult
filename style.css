@@ -31,6 +31,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  [data-reveal-heading] {
+    transition: opacity .65s ease-out, transform .7s cubic-bezier(.2, .7, .25, 1);
+  }
+  [data-reveal-heading].heading-awaiting {
+    opacity: 0;
+    transform: translateY(.8rem);
+  }
 }
 [hidden] { display: none !important; }
 body { margin: 0; font-weight: var(--weight-regular); line-height: 1.55; }

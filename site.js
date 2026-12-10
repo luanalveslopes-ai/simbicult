@@ -3,6 +3,22 @@
 const byId = id => document.getElementById(id);
 const config = window.SIMBICULT;
 
+const scrollHeadings = document.querySelectorAll('[data-reveal-heading]');
+if (scrollHeadings.length && 'IntersectionObserver' in window) {
+  const headingObserver = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.remove('heading-awaiting');
+      headingObserver.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px -8%' });
+
+  for (const heading of scrollHeadings) {
+    heading.classList.add('heading-awaiting');
+    headingObserver.observe(heading);
+  }
+}
+
 async function requestSimbicult(path, data) {
   const options = data === undefined ? {} : {
     method: 'POST',
