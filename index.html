@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#0d4828">
   <title>Simbicult | Literatura brasileira</title>
   <link rel="icon" href="simbolo.webp">
-  <link rel="stylesheet" href="style.css?v=0c40db0a">
+  <link rel="stylesheet" href="style.css?v=c0b8fa22">
   <script src="conteudo.js" defer></script>
-  <script src="site.js?v=ec819c0b" defer></script>
+  <script src="site.js?v=b5e61826" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -166,11 +166,40 @@
       <section class="testimonials" aria-labelledby="titulo-comunidade">
         <div class="wrap">
           <h2 id="titulo-comunidade" data-reveal-heading>Depoimentos</h2>
-          <figure class="testimonial">
-            <span class="testimonial-person" aria-hidden="true"></span>
-            <blockquote>“Seu comentário sobre o Simbicult pode aparecer aqui.”</blockquote>
-            <figcaption>Espaço reservado para o primeiro depoimento</figcaption>
-          </figure>
+          <p class="note testimonial-note">Textos ilustrativos para a prévia do carrossel.</p>
+          <div class="testimonial-carousel">
+            <div id="testimonial-track" class="testimonial-track" role="region" aria-label="Carrossel de depoimentos ilustrativos" tabindex="0">
+              <figure class="testimonial">
+                <span class="testimonial-person" aria-hidden="true"></span>
+                <blockquote>“Uma conversa depois da leitura sempre me faz voltar a um trecho que eu tinha deixado passar.”</blockquote>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial-person" aria-hidden="true"></span>
+                <blockquote>“Gosto de descobrir autoras e autores brasileiros que ainda não chegaram à minha estante.”</blockquote>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial-person" aria-hidden="true"></span>
+                <blockquote>“É bom poder compartilhar uma leitura mesmo quando ainda estou tentando entender o que achei do livro.”</blockquote>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial-person" aria-hidden="true"></span>
+                <blockquote>“Ter um livro em comum rende conversas que eu não teria no dia a dia.”</blockquote>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial-person" aria-hidden="true"></span>
+                <blockquote>“Um livreto com marca-página é o tipo de coisa que eu gosto de guardar e voltar a folhear.”</blockquote>
+              </figure>
+              <figure class="testimonial">
+                <span class="testimonial-person" aria-hidden="true"></span>
+                <blockquote>“Quando alguém lê a mesma passagem de outro jeito, eu descubro outra camada da história.”</blockquote>
+              </figure>
+            </div>
+            <div id="testimonial-controls" class="testimonial-controls" hidden>
+              <button class="button" type="button" data-testimonial-step="-1" aria-label="Depoimento anterior" aria-controls="testimonial-track">←</button>
+              <span id="testimonial-position" role="status"></span>
+              <button class="button" type="button" data-testimonial-step="1" aria-label="Próximo depoimento" aria-controls="testimonial-track">→</button>
+            </div>
+          </div>
         </div>
       </section>
 

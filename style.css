@@ -48,9 +48,9 @@ body { margin: 0; font-weight: var(--weight-regular); line-height: 1.55; }
     z-index: 6;
     inset: 0;
     pointer-events: none;
-    opacity: .12;
+    opacity: .34;
     mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' d='M0 0h160v160H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' d='M0 0h160v160H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   }
 }
 img { display: block; max-inline-size: 100%; height: auto; }
@@ -537,19 +537,42 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   text-align: center;
 }
 .testimonials .wrap { padding-block: clamp(1.75rem, 4vw, 3.5rem); }
-.testimonial {
+.testimonial-note { margin: 0 auto; }
+.testimonial-carousel { max-inline-size: 36rem; margin: 1.25rem auto 0; }
+.testimonial-track {
   display: grid;
-  justify-items: center;
-  gap: .75rem;
-  max-inline-size: 36rem;
-  margin: 1.25rem auto 0;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
   border-radius: var(--surface-radius);
   background: var(--forest);
   color: var(--vanilla);
 }
+.testimonial-track:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+.testimonial {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .75rem;
+  min-block-size: 12rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  scroll-snap-align: start;
+}
 .testimonial blockquote { margin: 0; font-size: var(--text-emphasis); }
-.testimonial figcaption { color: var(--gold); font-size: var(--text-small); }
+.testimonial-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  margin-block-start: .85rem;
+}
+.testimonial-controls .button { min-inline-size: 46px; padding-inline: .65rem; }
+.testimonial-controls .button[aria-disabled="true"] { opacity: .55; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .testimonial-track { scroll-behavior: smooth; }
+}
 .testimonial-person {
   position: relative;
   inline-size: 3rem;

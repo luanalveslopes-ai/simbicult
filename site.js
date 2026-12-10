@@ -19,6 +19,34 @@ if (scrollHeadings.length && 'IntersectionObserver' in window) {
   }
 }
 
+const testimonialTrack = byId('testimonial-track');
+if (testimonialTrack) {
+  const controls = byId('testimonial-controls');
+  const position = byId('testimonial-position');
+  const [previous, next] = controls.querySelectorAll('[data-testimonial-step]');
+  const lastIndex = testimonialTrack.children.length - 1;
+  let current = 0;
+
+  function syncTestimonials() {
+    const index = Math.round(testimonialTrack.scrollLeft / testimonialTrack.clientWidth);
+    current = Math.max(0, Math.min(index, lastIndex));
+    const label = `${current + 1} de ${lastIndex + 1}`;
+    if (position.textContent !== label) position.textContent = label;
+    previous.setAttribute('aria-disabled', String(current === 0));
+    next.setAttribute('aria-disabled', String(current === lastIndex));
+  }
+
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-testimonial-step]');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    testimonialTrack.scrollTo({ left: (current + Number(button.dataset.testimonialStep)) * testimonialTrack.clientWidth });
+  });
+  testimonialTrack.addEventListener('scroll', syncTestimonials, { passive: true });
+  window.addEventListener('resize', syncTestimonials);
+  syncTestimonials();
+  controls.hidden = false;
+}
+
 async function requestSimbicult(path, data) {
   const options = data === undefined ? {} : {
     method: 'POST',
