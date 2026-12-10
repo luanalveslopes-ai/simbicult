@@ -64,7 +64,7 @@ h3 { font-size: var(--text-emphasis); margin-block-start: 1.45rem; }
 .partners-list li, dialog {
   border-radius: var(--surface-radius);
 }
-.nav-account, .button, .faq details, .support-option, input:not([type="checkbox"]), select, textarea, dialog .close {
+.button, .faq details, .support-option, input:not([type="checkbox"]), select, textarea, dialog .close {
   border-radius: var(--control-radius);
 }
 .skip { position: fixed; z-index: 5; left: var(--site-gutter); top: .5rem; padding: .5rem; background: var(--vanilla); color: var(--forest); transform: translateY(-160%); }
@@ -72,11 +72,12 @@ h3 { font-size: var(--text-emphasis); margin-block-start: 1.45rem; }
 .header {
   color: var(--vanilla);
   background: var(--forest);
+  border-radius: 0 0 var(--surface-radius) var(--surface-radius);
 }
 .header-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas: "links wordmark account";
+  grid-template-areas: "links wordmark .";
   align-items: center;
   gap: 0 clamp(8px, 1.25vw, 20px);
   min-block-size: var(--nav-height);
@@ -119,24 +120,6 @@ h3 { font-size: var(--text-emphasis); margin-block-start: 1.45rem; }
 nav a, .footer a { display: inline-flex; align-items: center; min-block-size: 44px; }
 nav a { text-decoration: none; }
 nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
-.nav-account {
-  grid-area: account;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 44px;
-  padding: .35rem clamp(.55rem, 1.5vw, 1rem);
-  background: var(--vanilla);
-  color: var(--forest);
-  font-size: var(--text-small);
-  font-weight: var(--weight-medium);
-  line-height: 1.1;
-  text-align: center;
-  text-decoration: none;
-}
-.nav-account:hover { background: var(--gold); }
-.nav-account:focus-visible { outline-color: var(--vanilla); }
 .menu-toggle {
   grid-area: trigger;
   justify-self: start;
@@ -258,8 +241,12 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 }
 .manifesto-copy { grid-column: 2; max-inline-size: 37rem; margin-inline: auto; text-align: center; }
 .manifesto-copy p { max-inline-size: 42ch; margin: 0 auto 1.15rem; }
-.manifesto .button { background: var(--coral); color: var(--tangerine); border-color: transparent; }
-.manifesto .button:hover { background: var(--vanilla); color: var(--forest); }
+.manifesto .button { background: var(--tangerine); color: var(--coral); border-color: transparent; }
+.manifesto .button:hover:not(:disabled) {
+  background: var(--tangerine);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .manifesto-pieces {
   --piece-edge: calc(var(--site-gutter) + var(--brand-rectangle-width) / 2);
   position: absolute;
@@ -675,7 +662,7 @@ dialog .close { float: right; min-width: 44px; min-height: 44px; border: 1px sol
 dialog .privacy { margin-block: .7rem; }
 
 @media (max-width: 880px) {
-  .header-inner { grid-template-areas: "trigger wordmark account" "links links links"; }
+  .header-inner { grid-template-areas: "trigger wordmark ." "links links links"; }
   .menu-toggle { display: inline-flex; align-items: center; }
   .header nav {
     display: flex;
