@@ -538,40 +538,45 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 }
 .testimonials .wrap { padding-block: clamp(1.75rem, 4vw, 3.5rem); }
 .testimonial-note { margin: 0 auto; }
-.testimonial-carousel { max-inline-size: 36rem; margin: 1.25rem auto 0; }
+.testimonial-carousel { max-inline-size: 46rem; margin: 1.25rem auto 0; }
 .testimonial-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
+  --testimonial-slide-width: 82%;
+  --testimonial-gap: clamp(.45rem, 1.2vw, .8rem);
+  position: relative;
+  display: flex;
+  gap: var(--testimonial-gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  border-radius: var(--surface-radius);
-  background: var(--forest);
-  color: var(--vanilla);
+  scrollbar-width: none;
+}
+.testimonial-track::before, .testimonial-track::after {
+  content: "";
+  flex: 0 0 calc((100% - var(--testimonial-slide-width)) / 2 - var(--testimonial-gap));
 }
 .testimonial-track:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 .testimonial {
+  flex: 0 0 var(--testimonial-slide-width);
   display: grid;
   align-content: center;
   justify-items: center;
   gap: .75rem;
   min-block-size: 12rem;
   padding: clamp(1.25rem, 3vw, 2.25rem);
-  scroll-snap-align: start;
+  scroll-snap-align: center;
+  border-radius: var(--surface-radius);
   background: var(--forest);
   color: var(--vanilla);
 }
-.testimonial:nth-child(3n + 2) { background: var(--solar); color: var(--forest); }
-.testimonial:nth-child(3n) {
+.testimonial-solar { background: var(--solar); color: var(--forest); }
+.testimonial-vanilla {
   border: 1px solid var(--rule);
   background: var(--vanilla);
   color: var(--forest);
 }
 .testimonial blockquote { margin: 0; font-size: var(--text-emphasis); }
 .testimonial figcaption { font-size: var(--text-small); font-weight: var(--weight-bold); }
-.testimonial:nth-child(3n + 2) .testimonial-person,
-.testimonial:nth-child(3n) .testimonial-person { background: var(--forest); color: var(--vanilla); }
+.testimonial-solar .testimonial-person,
+.testimonial-vanilla .testimonial-person { background: var(--forest); color: var(--vanilla); }
 .testimonial-controls {
   display: flex;
   flex-wrap: wrap;
@@ -581,7 +586,6 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   margin-block-start: .85rem;
 }
 .testimonial-controls .button { min-inline-size: 46px; padding-inline: .65rem; }
-.testimonial-controls .button[aria-disabled="true"] { opacity: .55; cursor: default; }
 @media (prefers-reduced-motion: no-preference) {
   .testimonial-track { scroll-behavior: smooth; }
 }

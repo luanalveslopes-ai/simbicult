@@ -23,61 +23,75 @@ const testimonialTrack = byId('testimonial-track');
 if (testimonialTrack) {
   const controls = byId('testimonial-controls');
   const position = byId('testimonial-position');
-  const playback = byId('testimonial-playback');
   const carousel = testimonialTrack.parentElement;
-  const [previous, next] = controls.querySelectorAll('[data-testimonial-step]');
-  const count = testimonialTrack.children.length;
+  const slides = [...testimonialTrack.children];
+  const last = slides.length - 1;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canHover = window.matchMedia('(hover: hover)');
-  const loopSlide = testimonialTrack.firstElementChild.cloneNode(true);
-  loopSlide.setAttribute('aria-hidden', 'true');
-  testimonialTrack.append(loopSlide);
+  function copySlide(slide) {
+    const copy = slide.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    return copy;
+  }
+  const before = copySlide(slides[last]);
+  const after = copySlide(slides[0]);
+  testimonialTrack.prepend(before);
+  testimonialTrack.append(after, copySlide(slides[1]));
   let current = 0;
-  let playing = !motion.matches;
+  let manual = false;
 
-  function syncTestimonials() {
-    const width = testimonialTrack.clientWidth;
-    if (!width) return;
-    if (testimonialTrack.scrollLeft >= testimonialTrack.scrollWidth - width - 1) {
-      testimonialTrack.scrollTo({ left: 0, behavior: 'instant' });
-    }
-    const index = Math.round(testimonialTrack.scrollLeft / width);
-    current = Math.max(0, Math.min(index, count - 1));
-    const label = `${current + 1} de ${count}`;
-    if (position.textContent !== label) position.textContent = label;
-    previous.setAttribute('aria-disabled', String(current === 0));
-    next.setAttribute('aria-disabled', String(current === count - 1));
+  function centerOffset(slide) {
+    return slide.offsetLeft - (testimonialTrack.clientWidth - slide.offsetWidth) / 2;
   }
 
-  function setPlayback(enabled) {
-    playing = enabled && !motion.matches;
-    playback.hidden = motion.matches;
-    playback.textContent = playing ? 'Pausar slides' : 'Reproduzir slides';
-    position.setAttribute('aria-live', playing ? 'off' : 'polite');
+  function showSlide(slide, behavior = 'auto') {
+    testimonialTrack.scrollTo({ left: centerOffset(slide), behavior });
+  }
+
+  function stepSlide(step) {
+    const index = current + step;
+    showSlide(index < 0 ? before : slides[index] ?? after);
+  }
+
+  function syncTestimonials() {
+    if (!testimonialTrack.clientWidth) return;
+    const left = testimonialTrack.scrollLeft;
+    if (left <= centerOffset(before) + 2) showSlide(slides[last], 'instant');
+    if (left >= centerOffset(after) - 2) showSlide(slides[0], 'instant');
+    const distance = (centerOffset(slides[last]) - centerOffset(slides[0])) / last;
+    const index = Math.round((testimonialTrack.scrollLeft - centerOffset(slides[0])) / distance);
+    current = Math.max(0, Math.min(index, last));
+    const label = `${current + 1} de ${slides.length}`;
+    if (position.textContent !== label) position.textContent = label;
+  }
+
+  function syncAnnouncements() {
+    position.setAttribute('aria-live', manual || motion.matches ? 'polite' : 'off');
+  }
+
+  function stopAutomaticSlides() {
+    manual = true;
+    syncAnnouncements();
   }
 
   controls.addEventListener('click', event => {
     const button = event.target.closest('[data-testimonial-step]');
-    if (!button || button.getAttribute('aria-disabled') === 'true') return;
-    testimonialTrack.scrollTo({ left: (current + Number(button.dataset.testimonialStep)) * testimonialTrack.clientWidth });
+    if (button) stepSlide(Number(button.dataset.testimonialStep));
   });
-  playback.addEventListener('click', () => setPlayback(!playing));
-  carousel.addEventListener('focusin', event => {
-    if (event.target !== playback && event.target.matches(':focus-visible')) setPlayback(false);
-  });
-  motion.addEventListener('change', () => setPlayback(playing));
+  carousel.addEventListener('focusin', stopAutomaticSlides);
+  carousel.addEventListener('pointerdown', stopAutomaticSlides);
+  motion.addEventListener('change', syncAnnouncements);
+  showSlide(slides[0], 'instant');
   testimonialTrack.addEventListener('scroll', syncTestimonials, { passive: true });
   window.addEventListener('resize', syncTestimonials);
-  setPlayback(playing);
+  syncAnnouncements();
   syncTestimonials();
   controls.hidden = false;
   window.setInterval(() => {
-    if (!playing || document.hidden || (canHover.matches && carousel.matches(':hover'))) return;
+    if (manual || motion.matches || document.hidden || (canHover.matches && carousel.matches(':hover'))) return;
     const { top, bottom } = testimonialTrack.getBoundingClientRect();
-    if (bottom > 0 && top < window.innerHeight) {
-      testimonialTrack.scrollTo({ left: (current + 1) * testimonialTrack.clientWidth });
-    }
-  }, 6000);
+    if (bottom > 0 && top < window.innerHeight) stepSlide(1);
+  }, 4000);
 }
 
 async function requestSimbicult(path, data) {
