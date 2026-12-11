@@ -38,6 +38,7 @@ if (testimonialTrack) {
   testimonialTrack.prepend(before);
   testimonialTrack.append(after, copySlide(slides[1]));
   let current = 0;
+  let featured;
   let manual = false;
 
   function centerOffset(slide) {
@@ -61,6 +62,11 @@ if (testimonialTrack) {
     const distance = (centerOffset(slides[last]) - centerOffset(slides[0])) / last;
     const index = Math.round((testimonialTrack.scrollLeft - centerOffset(slides[0])) / distance);
     current = Math.max(0, Math.min(index, last));
+    if (featured !== slides[current]) {
+      featured?.classList.remove('is-current');
+      featured = slides[current];
+      featured.classList.add('is-current');
+    }
     const label = `${current + 1} de ${slides.length}`;
     if (position.textContent !== label) position.textContent = label;
   }
@@ -86,6 +92,7 @@ if (testimonialTrack) {
   window.addEventListener('resize', syncTestimonials);
   syncAnnouncements();
   syncTestimonials();
+  testimonialTrack.classList.add('is-enhanced');
   controls.hidden = false;
   window.setInterval(() => {
     if (manual || motion.matches || document.hidden || (canHover.matches && carousel.matches(':hover'))) return;
