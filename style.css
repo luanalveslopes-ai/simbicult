@@ -544,7 +544,7 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 .testimonial-note { margin: 0 auto; }
 .testimonial-carousel { margin-block-start: 1.25rem; }
 .testimonial-track {
-  --testimonial-slide-width: 66%;
+  --testimonial-slide-width: min(78%, 25rem);
   --testimonial-gap: clamp(.55rem, 1.45vw, 1.25rem);
   position: relative;
   display: flex;
@@ -564,8 +564,8 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   align-content: center;
   justify-items: center;
   gap: .75rem;
-  min-block-size: clamp(15rem, 34vw, 44rem);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+  min-block-size: 13rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
   scroll-snap-align: center;
   border-radius: var(--surface-radius);
   background: var(--forest);
@@ -578,7 +578,7 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   background: var(--vanilla);
   color: var(--forest);
 }
-.testimonial blockquote { max-inline-size: 36ch; margin: 0; font-size: var(--text-emphasis); }
+.testimonial blockquote { max-inline-size: 34ch; margin: 0; }
 .testimonial figcaption { font-size: var(--text-small); font-weight: var(--weight-bold); }
 .testimonial-solar .testimonial-person,
 .testimonial-vanilla .testimonial-person { background: var(--forest); color: var(--vanilla); }
@@ -591,9 +591,6 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   margin-block-start: .85rem;
 }
 .testimonial-controls .button { min-inline-size: 46px; padding-inline: .65rem; }
-@media (max-width: 560px) {
-  .testimonial-track { --testimonial-slide-width: 78%; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .testimonial-track { scroll-behavior: smooth; }
   .testimonial { transition: filter .25s ease-out; }
