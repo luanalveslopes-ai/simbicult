@@ -1,89 +1,96 @@
 .sebo {
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  margin-block-end: clamp(24px, 4vw, 58px);
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  background: var(--vanilla);
+  color: var(--forest);
 }
 
-.sebo-cabecalho {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: end;
-  gap: .6rem 2rem;
-  margin-block-end: 1.3rem;
-}
-
-.sebo-cabecalho :is(h2, p) { margin: 0; }
-.sebo-cabecalho p { max-inline-size: 48ch; color: var(--forest); }
-
-.sebo-catalogo {
-  padding: clamp(1rem, 3vw, 1.75rem);
-  border: 1px solid var(--rule);
-  border-radius: var(--surface-radius);
-  background: color-mix(in srgb, var(--vanilla) 85%, white);
-}
+.sebo-conteudo { max-inline-size: 65rem; }
+.sebo h2 { margin-block-end: clamp(1rem, 2.8vw, 2rem); text-align: center; }
 
 .sebo-filtros {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 23rem);
-  gap: .75rem 1rem;
+  gap: .65rem clamp(1rem, 3vw, 2rem);
 }
 
-.sebo-filtros label { margin-block-start: 0; color: var(--forest); }
-.sebo-filtros :is(input, select) { inline-size: 100%; min-block-size: 46px; }
+.sebo-filtros label { margin-block-start: 0; font-size: var(--text-small); }
+.sebo-filtros :is(select, input:not([type="checkbox"])) {
+  inline-size: 100%;
+  min-block-size: 44px;
+  border: 0;
+  border-block-end: 1px solid var(--rule);
+  border-radius: 0;
+  padding: .45rem 0;
+  background-color: transparent;
+  color: inherit;
+}
+
 .sebo-filtros select {
-  display: block;
   appearance: none;
-  border: 1px solid var(--rule);
-  color: var(--forest);
-  padding: .55rem 2.1rem .55rem .65rem;
-  background: var(--vanilla) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230d4828' stroke-width='1.6'/%3E%3C/svg%3E") right .75rem center / 12px 8px no-repeat;
+  padding-inline-end: 1.5rem;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230d4828' stroke-width='1.6'/%3E%3C/svg%3E") right .2rem center / 12px 8px no-repeat;
 }
-.sebo-filtros select:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
-.sebo-status { margin-block: .8rem; color: var(--ink); font-size: .94rem; }
-.sebo-status:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 
-.sebo-lista {
+.sebo :is(select, summary, #sebo-status):focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.sebo-status { margin-block: .9rem .45rem; color: var(--ink); font-size: var(--text-small); }
+.sebo-lista { margin: 0; padding: 0; list-style: none; }
+
+.sebo-livro {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .85rem;
-  margin: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(7em, .34fr);
+  align-items: start;
+  gap: .4rem clamp(1rem, 3vw, 2rem);
+  padding-block: .75rem;
+  border-block-start: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.sebo-livro:last-child { border-block-end: 1px solid var(--rule); }
+.sebo-descricao summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  min-block-size: 44px;
   padding: 0;
   list-style: none;
 }
 
-.sebo-livro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .35rem;
-  padding: 1rem;
-  border: 1px solid var(--rule);
-  border-inline-start: 4px solid var(--forest);
-  border-radius: var(--control-radius);
-  background: var(--vanilla);
-  overflow-wrap: anywhere;
+.sebo-descricao summary::-webkit-details-marker { display: none; }
+.sebo-obra { display: block; font-size: var(--text-emphasis); font-weight: var(--weight-bold); line-height: 1.2; }
+.sebo-metadados { display: block; margin-block-start: .28rem; color: var(--ink); font-size: var(--text-small); }
+.sebo-sinopse-rotulo { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--text-small); }
+.sebo-sinopse-rotulo::after {
+  content: "";
+  inline-size: .45rem;
+  block-size: .45rem;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: translateY(-.12rem) rotate(45deg);
 }
+.sebo-descricao[open] .sebo-sinopse-rotulo::after { transform: translateY(.12rem) rotate(225deg); }
+.sebo-descricao summary:hover .sebo-sinopse-rotulo { text-decoration: underline; text-underline-offset: .2em; }
+.sebo-sinopse { max-inline-size: 61ch; margin-block: .65rem 0; color: var(--ink); }
 
-.sebo-livro h3 { margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
-.sebo-livro p { margin: 0; color: var(--forest); font-size: .94rem; }
-.sebo-livro .sebo-genero { font-size: .875rem; font-weight: var(--weight-bold); }
-.sebo-livro .sebo-sinopse { margin-block: .35rem .5rem; color: var(--ink); font-size: 1rem; }
-.sebo-livro .sebo-edicao { color: var(--ink); font-size: .875rem; }
-.sebo-edicoes { display: grid; gap: .55rem; inline-size: 100%; margin-block-start: auto; }
-.sebo-exemplar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; border-top: 1px solid var(--rule); padding-block-start: .55rem; }
-.sebo-paginacao { display: flex; justify-content: flex-end; gap: .55rem; margin-block-start: 1rem; }
-.sebo-paginacao .button { background: transparent; color: var(--forest); }
-.sebo-paginacao .button:hover:not(:disabled) { background: var(--forest); color: var(--vanilla); }
-.sebo-paginacao .button:disabled { opacity: .5; }
+.sebo-edicoes { display: grid; }
+.sebo-exemplar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .7rem; }
+.sebo-exemplar .text-link { min-block-size: 44px; }
+.sebo-edicao { flex: 1 1 6rem; margin: 0; color: var(--ink); font-size: var(--text-small); }
+
+.sebo-paginacao { display: flex; justify-content: flex-end; gap: 1rem; margin-block-start: .5rem; }
+.sebo-paginacao button { padding-inline: .3rem; }
+.sebo-paginacao button:disabled { color: var(--ink); text-decoration: none; }
 
 @media (forced-colors: active) {
   .sebo-filtros select { appearance: auto; }
 }
 
-@media (max-width: 850px) {
-  .sebo-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) {
+  .sebo-livro { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 540px) {
-  .sebo-cabecalho, .sebo-lista, .sebo-filtros { grid-template-columns: 1fr; }
-  .sebo-exemplar > * { inline-size: 100%; }
-  .sebo-paginacao .button { flex: 1; }
+@media (max-width: 430px) {
+  .sebo-filtros { grid-template-columns: 1fr; }
+  .sebo-obra { font-size: 1rem; }
 }

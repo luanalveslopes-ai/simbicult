@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#0d4828">
   <title>Simbicult | Literatura brasileira</title>
   <link rel="icon" href="simbolo.webp">
-  <link rel="stylesheet" href="style.css?v=246c7d03">
-  <link rel="stylesheet" href="sebo.css?v=105162fd">
+  <link rel="stylesheet" href="style.css?v=5226b70b">
+  <link rel="stylesheet" href="sebo.css?v=312a0caa">
   <script src="conteudo.js" defer></script>
   <script src="site.js?v=ba3c5f91" defer></script>
   <script src="sebo-catalogo.js?v=70456991" defer></script>
-  <script src="sebo.js?v=48930e2c" defer></script>
+  <script src="sebo.js?v=1eecd2d1" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -24,8 +24,8 @@
         <a href="#clube">Clube do livro</a>
         <a href="#livreto">Livreto</a>
         <a href="#newsletter">Newsletter</a>
-        <a href="#sebo">Sebo virtual</a>
         <a href="#sobre">Sobre</a>
+        <a href="#sebo">Sebo virtual</a>
         <a href="#apoie">Apoie</a>
       </nav>
     </div>
@@ -80,73 +80,46 @@
           <p id="manifesto-drag-help" hidden>Arraste pela página ou use as setas para mover. Pressione Escape para voltar à posição inicial.</p>
         </div>
       </section>
-      <div class="wrap index-grid">
-        <details id="clube" class="index-card index-club">
-          <summary>
-            <h2>Clube do livro</h2>
-            <span class="index-description">Um livro brasileiro em comum e uma conversa para dividir a leitura.</span>
-            <span class="index-art" aria-hidden="true"></span>
-            <span class="index-action">Participar do clube</span>
-          </summary>
-          <div class="index-panel">
-            <a class="text-link" data-link="club" hidden>Entrar para o clube</a>
-            <p data-pending="club">O link de entrada será divulgado aqui.</p>
-          </div>
-        </details>
-
-        <details id="livreto" class="index-card index-edition">
-          <summary>
-            <h2>Livreto</h2>
-            <span class="index-description">O Palavra Nossa sai a cada trimestre e vem com um marca-página.</span>
-            <span class="index-art" aria-hidden="true"></span>
-            <span class="index-action">Conhecer o Palavra Nossa</span>
-          </summary>
-          <div class="index-panel">
-            <a class="text-link" data-link="subscription" hidden>Conhecer a assinatura</a>
-            <p data-pending="subscription">Os detalhes da assinatura serão divulgados aqui.</p>
-          </div>
-        </details>
-
-        <details id="newsletter" class="index-card index-newsletter">
-          <summary>
-            <h2>Newsletter</h2>
-            <span class="index-description">Notícias do clube, do livreto e das próximas leituras.</span>
-            <span class="index-art" aria-hidden="true"></span>
-            <span class="index-action">Sobre a newsletter</span>
-          </summary>
-          <div class="index-panel">
-            <p class="note" id="newsletter-offline">As inscrições para a newsletter ainda não estão abertas.</p>
-          </div>
-        </details>
-      </div>
-
-      <section id="sebo" class="sebo" aria-labelledby="sebo-titulo">
-        <div class="wrap">
-          <div class="sebo-cabecalho">
-            <h2 id="sebo-titulo">Sebo virtual</h2>
-            <p>Explore os livros usados do Sebo Simbiose. Consulte a disponibilidade e combine a compra pelo WhatsApp.</p>
-          </div>
-          <div id="sebo-catalogo" class="sebo-catalogo" hidden>
-            <div class="sebo-filtros">
-              <div>
-                <label for="sebo-genero">Gênero</label>
-                <select id="sebo-genero" aria-controls="sebo-lista">
-                  <option value="">Todos os gêneros</option>
-                </select>
-              </div>
-              <div>
-                <label for="sebo-busca">Buscar no catálogo</label>
-                <input id="sebo-busca" type="search" placeholder="Título ou autor" autocomplete="off">
-              </div>
+      <section class="participacao" aria-labelledby="titulo-participacao">
+        <h2 id="titulo-participacao" class="wrap" data-reveal-heading>Como participar</h2>
+        <div class="wrap index-grid">
+          <details id="clube" class="index-card index-club">
+            <summary>
+              <h3>Clube do livro</h3>
+              <span class="index-description">Um livro brasileiro em comum e uma conversa para dividir a leitura.</span>
+              <span class="index-art" aria-hidden="true"></span>
+              <span class="index-action">Participar do clube</span>
+            </summary>
+            <div class="index-panel">
+              <a class="text-link" data-link="club" hidden>Entrar para o clube</a>
+              <p data-pending="club">O link de entrada será divulgado aqui.</p>
             </div>
-            <p id="sebo-status" class="sebo-status" role="status" tabindex="-1"></p>
-            <ul id="sebo-lista" class="sebo-lista" role="list" aria-label="Livros do sebo"></ul>
-            <nav id="sebo-paginacao" class="sebo-paginacao" aria-label="Páginas do catálogo" hidden>
-              <button id="sebo-anterior" class="button" type="button" aria-controls="sebo-lista">Anterior</button>
-              <button id="sebo-proxima" class="button" type="button" aria-controls="sebo-lista">Próxima</button>
-            </nav>
-          </div>
-          <p id="sebo-contato">Consulte o acervo pelo <a href="https://wa.me/5584987198732" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+          </details>
+
+          <details id="livreto" class="index-card index-edition">
+            <summary>
+              <h3>Livreto</h3>
+              <span class="index-description">O Palavra Nossa sai a cada trimestre e vem com um marca-página.</span>
+              <span class="index-art" aria-hidden="true"></span>
+              <span class="index-action">Conhecer o Palavra Nossa</span>
+            </summary>
+            <div class="index-panel">
+              <a class="text-link" data-link="subscription" hidden>Conhecer a assinatura</a>
+              <p data-pending="subscription">Os detalhes da assinatura serão divulgados aqui.</p>
+            </div>
+          </details>
+
+          <details id="newsletter" class="index-card index-newsletter">
+            <summary>
+              <h3>Newsletter</h3>
+              <span class="index-description">Notícias do clube, do livreto e das próximas leituras.</span>
+              <span class="index-art" aria-hidden="true"></span>
+              <span class="index-action">Sobre a newsletter</span>
+            </summary>
+            <div class="index-panel">
+              <p class="note" id="newsletter-offline">As inscrições para a newsletter ainda não estão abertas.</p>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -197,6 +170,33 @@
         </div>
       </section>
 
+      <section id="sebo" class="sebo" aria-labelledby="sebo-titulo">
+        <div class="wrap sebo-conteudo">
+          <h2 id="sebo-titulo" data-reveal-heading>Sebo virtual</h2>
+          <div id="sebo-catalogo" class="sebo-catalogo" hidden>
+            <div class="sebo-filtros">
+              <div>
+                <label for="sebo-genero">Gênero</label>
+                <select id="sebo-genero" aria-controls="sebo-lista">
+                  <option value="">Todos os gêneros</option>
+                </select>
+              </div>
+              <div>
+                <label for="sebo-busca">Buscar no catálogo</label>
+                <input id="sebo-busca" type="search" placeholder="Título ou autor" autocomplete="off">
+              </div>
+            </div>
+            <p id="sebo-status" class="sebo-status" role="status" tabindex="-1"></p>
+            <ul id="sebo-lista" class="sebo-lista" role="list" aria-label="Livros do sebo"></ul>
+            <nav id="sebo-paginacao" class="sebo-paginacao" aria-label="Páginas do catálogo" hidden>
+              <button id="sebo-anterior" class="text-link" type="button" aria-controls="sebo-lista">Anterior</button>
+              <button id="sebo-proxima" class="text-link" type="button" aria-controls="sebo-lista">Próxima</button>
+            </nav>
+          </div>
+          <p id="sebo-contato">Consulte o acervo pelo <a href="https://wa.me/5584987198732" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        </div>
+      </section>
+
       <section class="testimonials" aria-labelledby="titulo-comunidade">
         <div class="wrap">
           <h2 id="titulo-comunidade" data-reveal-heading>Depoimentos</h2>
@@ -243,6 +243,28 @@
         </div>
       </section>
 
+      <section class="partners" aria-labelledby="titulo-parceiros">
+        <div class="wrap">
+          <h2 id="titulo-parceiros" data-reveal-heading>Parceiros do Simbicult</h2>
+        </div>
+        <div class="partners-strip">
+          <div class="partners-track">
+            <ul class="partners-list">
+              <li>Apoio cultural</li>
+              <li>Parceria editorial</li>
+              <li>Apoio à circulação</li>
+              <li>Parceria institucional</li>
+            </ul>
+            <ul class="partners-list" aria-hidden="true">
+              <li>Apoio cultural</li>
+              <li>Parceria editorial</li>
+              <li>Apoio à circulação</li>
+              <li>Parceria institucional</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section id="perguntas-frequentes" class="faq-section" aria-labelledby="titulo-faq">
         <div class="wrap faq">
           <h2 id="titulo-faq" data-reveal-heading>Perguntas frequentes</h2>
@@ -263,28 +285,6 @@
               <summary>Como posso apoiar o Simbicult?<span class="faq-icon" aria-hidden="true"></span></summary>
               <p>O código Pix será divulgado na seção <a href="#apoie">Apoie o Simbicult</a>. Para conversar sobre parcerias, use a página de <a href="contato.html">contato</a>.</p>
             </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="partners" aria-labelledby="titulo-parceiros">
-        <div class="wrap">
-          <h2 id="titulo-parceiros" data-reveal-heading>Parceiros do Simbicult</h2>
-        </div>
-        <div class="partners-strip">
-          <div class="partners-track">
-            <ul class="partners-list">
-              <li>Apoio cultural</li>
-              <li>Parceria editorial</li>
-              <li>Apoio à circulação</li>
-              <li>Parceria institucional</li>
-            </ul>
-            <ul class="partners-list" aria-hidden="true">
-              <li>Apoio cultural</li>
-              <li>Parceria editorial</li>
-              <li>Apoio à circulação</li>
-              <li>Parceria institucional</li>
-            </ul>
           </div>
         </div>
       </section>

@@ -305,6 +305,10 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
   .manifesto-pieces .manifesto-piece { position: static; transform: none; }
 }
 
+.participacao > h2 {
+  margin-block-end: clamp(1rem, 2.8vw, 2.4rem);
+  text-align: center;
+}
 .index-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 19rem));
@@ -359,20 +363,20 @@ button.text-link { border: 0; padding-inline: 0; background: transparent; text-d
 .index-card summary::-webkit-details-marker { display: none; }
 .index-card summary::marker { content: ""; }
 .index-card summary:focus-visible { outline-offset: -5px; }
-.index-card h2 {
+.index-card h3 {
   align-self: start;
   color: inherit;
   margin: 0 var(--card-padding);
   font-size: var(--text-card-title);
 }
-.index-newsletter h2 { color: var(--gold); }
+.index-newsletter h3 { color: var(--gold); }
 .index-description {
   max-inline-size: 28ch;
   margin-inline: var(--card-padding);
   line-height: 1.45;
 }
 @media (min-width: 681px) {
-  .index-card h2 { min-block-size: 2lh; }
+  .index-card h3 { min-block-size: 2lh; }
   .index-description { min-block-size: 4lh; }
 }
 @media (681px <= width <= 1000px) {

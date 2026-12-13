@@ -53,7 +53,7 @@
     const referencia = [autor, editora, ano].filter(Boolean).join(', ');
     const identificacao = referencia ? ` (${referencia})` : '';
     const mensagem = `Olá! Tenho interesse em adquirir o livro “${titulo}”${identificacao} do Sebo Simbiose. Ele está disponível?`;
-    const adquirir = texto('a', 'Adquirir', 'button');
+    const adquirir = texto('a', 'Adquirir', 'text-link');
     adquirir.href = `${whatsapp}?text=${encodeURIComponent(mensagem)}`;
     adquirir.target = '_blank';
     adquirir.rel = 'noopener noreferrer';
@@ -65,9 +65,19 @@
   function criarLivro([titulo, autor, categoria, sinopse, exemplares]) {
     const item = document.createElement('li');
     item.className = 'sebo-livro';
-    item.append(texto('p', generos[categoria], 'sebo-genero'), texto('h3', titulo));
-    if (autor) item.append(texto('p', autor));
-    item.append(texto('p', sinopse, 'sebo-sinopse'));
+
+    const descricao = document.createElement('details');
+    descricao.name = 'sebo-sinopses';
+    descricao.className = 'sebo-descricao';
+    const resumo = document.createElement('summary');
+    const identificacao = texto('span', '', 'sebo-identificacao');
+    identificacao.append(texto('span', titulo, 'sebo-obra'));
+    const categoriaVisivel = genero.value ? '' : generos[categoria];
+    const metadados = [autor, categoriaVisivel].filter(Boolean).join(' · ');
+    if (metadados) identificacao.append(texto('span', metadados, 'sebo-metadados'));
+    resumo.append(identificacao, texto('span', 'Sinopse', 'sebo-sinopse-rotulo'));
+    descricao.append(resumo, texto('p', sinopse, 'sebo-sinopse'));
+    item.append(descricao);
 
     const edicoes = document.createElement('div');
     edicoes.className = 'sebo-edicoes';
