@@ -8,8 +8,11 @@
   <title>Simbicult | Literatura brasileira</title>
   <link rel="icon" href="simbolo.webp">
   <link rel="stylesheet" href="style.css?v=246c7d03">
+  <link rel="stylesheet" href="sebo.css">
   <script src="conteudo.js" defer></script>
   <script src="site.js?v=ba3c5f91" defer></script>
+  <script src="sebo-catalogo.js" defer></script>
+  <script src="sebo.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -21,6 +24,7 @@
         <a href="#clube">Clube do livro</a>
         <a href="#livreto">Livreto</a>
         <a href="#newsletter">Newsletter</a>
+        <a href="#sebo">Sebo virtual</a>
         <a href="#sobre">Sobre</a>
         <a href="#apoie">Apoie</a>
       </nav>
@@ -115,6 +119,25 @@
           </div>
         </details>
       </div>
+
+      <section id="sebo" class="sebo" aria-labelledby="sebo-titulo">
+        <div class="wrap">
+          <div class="sebo-cabecalho">
+            <h2 id="sebo-titulo">Sebo virtual</h2>
+            <p>Explore os livros usados do Sebo Simbiose. Consulte a disponibilidade e combine a compra pelo WhatsApp.</p>
+          </div>
+          <div id="sebo-catalogo" class="sebo-catalogo" hidden>
+            <div class="sebo-pesquisa">
+              <label for="sebo-busca">Buscar no catálogo</label>
+              <input id="sebo-busca" type="search" placeholder="Título ou autor" autocomplete="off">
+            </div>
+            <p id="sebo-status" class="sebo-status" role="status"></p>
+            <ul id="sebo-lista" class="sebo-lista" role="list" aria-label="Livros do sebo"></ul>
+            <button id="sebo-mais" class="button sebo-mais" type="button" hidden>Ver mais livros</button>
+          </div>
+          <p id="sebo-contato">Consulte o acervo pelo <a href="https://wa.me/5584987198732" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        </div>
+      </section>
 
       <section id="sobre" class="about" aria-labelledby="titulo-sobre">
         <div class="team">
@@ -292,6 +315,7 @@
           <li><a href="#clube">Clube do livro</a></li>
           <li><a href="#livreto">Palavra Nossa</a></li>
           <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#sebo">Sebo virtual</a></li>
         </ul>
       </nav>
       <nav class="footer-nav" aria-labelledby="rodape-projeto">
