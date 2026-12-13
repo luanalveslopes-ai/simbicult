@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#0d4828">
   <title>Simbicult | Literatura brasileira</title>
   <link rel="icon" href="simbolo.webp">
-  <link rel="stylesheet" href="style.css?v=5226b70b">
-  <link rel="stylesheet" href="sebo.css?v=4487b07c">
+  <link rel="stylesheet" href="style.css?v=84975d26">
+  <link rel="stylesheet" href="sebo.css?v=d5338c0b">
   <script src="conteudo.js" defer></script>
-  <script src="site.js?v=ba3c5f91" defer></script>
+  <script src="site.js?v=bd148a15" defer></script>
   <script src="sebo-catalogo.js?v=70456991" defer></script>
   <script src="sebo.js?v=ef46e614" defer></script>
 </head>
@@ -109,17 +109,12 @@
             </div>
           </details>
 
-          <details id="newsletter" class="index-card index-newsletter">
-            <summary>
-              <h3>Newsletter</h3>
-              <span class="index-description">Notícias do clube, do livreto e das próximas leituras.</span>
-              <span class="index-art" aria-hidden="true"></span>
-              <span class="index-action">Sobre a newsletter</span>
-            </summary>
-            <div class="index-panel">
-              <p class="note" id="newsletter-offline">As inscrições para a newsletter ainda não estão abertas.</p>
-            </div>
-          </details>
+          <a class="index-card index-selo index-card-link" href="#sebo" aria-labelledby="titulo-selo acao-selo">
+            <h3 id="titulo-selo">Selo virtual</h3>
+            <span class="index-description">Encontre livros usados no catálogo do Sebo Simbiose.</span>
+            <span class="index-art" aria-hidden="true"></span>
+            <span id="acao-selo" class="index-action">Ver catálogo</span>
+          </a>
         </div>
       </section>
 
@@ -277,9 +272,9 @@
               <summary>O que é o Palavra Nossa?<span class="faq-icon" aria-hidden="true"></span></summary>
               <p>É o <a href="#livreto">livreto trimestral</a> do Simbicult, dedicado à literatura brasileira. Cada edição vem com um marca-página.</p>
             </details>
-            <details>
+            <details id="newsletter">
               <summary>Como acompanho as novidades?<span class="faq-icon" aria-hidden="true"></span></summary>
-              <p>Veja no cartão da <a href="#newsletter">Newsletter</a> quando as inscrições estiverem abertas.</p>
+              <p id="newsletter-offline">As inscrições para a newsletter ainda não estão abertas.</p>
             </details>
             <details>
               <summary>Como posso apoiar o Simbicult?<span class="faq-icon" aria-hidden="true"></span></summary>

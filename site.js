@@ -118,16 +118,16 @@ async function requestSimbicult(path, data) {
 
 const indexGrid = document.querySelector('.index-grid');
 if (indexGrid) {
-  function revealCard(hash) {
-    const card = byId(hash.slice(1));
-    if (card?.matches('details.index-card')) card.open = true;
+  function revealDetails(hash) {
+    const details = byId(hash.slice(1));
+    if (details?.matches('details.index-card, .faq details')) details.open = true;
   }
-  revealCard(location.hash);
-  window.addEventListener('hashchange', () => revealCard(location.hash));
+  revealDetails(location.hash);
+  window.addEventListener('hashchange', () => revealDetails(location.hash));
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#"]');
-    if (link) revealCard(link.hash);
+    if (link) revealDetails(link.hash);
   });
 }
 const manifestoPieces = byId('manifesto-pieces');
