@@ -16,7 +16,8 @@
     historia: 'História, biografias e reportagem',
     ensaio: 'Ensaios e filosofia',
   };
-  const porPagina = 6;
+  const telaCompacta = window.matchMedia('(max-width: 600px)');
+  let porPagina = telaCompacta.matches ? 3 : 6;
   const whatsapp = 'https://wa.me/5584987198732';
   const catalogo = document.getElementById('sebo-catalogo');
   const busca = document.getElementById('sebo-busca');
@@ -47,8 +48,20 @@
   function criarExemplar(titulo, autor, [editora, ano]) {
     const linha = document.createElement('div');
     linha.className = 'sebo-exemplar';
-    const edicao = [editora, ano].filter(Boolean).join(' · ');
-    if (edicao) linha.append(texto('p', edicao, 'sebo-edicao'));
+    if (telaCompacta.matches) {
+      const ficha = document.createElement('dl');
+      ficha.className = 'sebo-ficha';
+      for (const [rotulo, valor] of [['Editora', editora], ['Ano', ano]]) {
+        if (!valor) continue;
+        const campo = document.createElement('div');
+        campo.append(texto('dt', rotulo), texto('dd', valor));
+        ficha.append(campo);
+      }
+      if (ficha.childElementCount) linha.append(ficha);
+    } else {
+      const edicao = [editora, ano].filter(Boolean).join(' · ');
+      if (edicao) linha.append(texto('p', edicao, 'sebo-edicao'));
+    }
 
     const referencia = [autor, editora, ano].filter(Boolean).join(', ');
     const identificacao = referencia ? ` (${referencia})` : '';
@@ -75,14 +88,15 @@
     const categoriaVisivel = genero.value ? '' : generos[categoria];
     const metadados = [autor, categoriaVisivel].filter(Boolean).join(' · ');
     if (metadados) identificacao.append(texto('span', metadados, 'sebo-metadados'));
-    resumo.append(identificacao, texto('span', 'Sinopse', 'sebo-sinopse-rotulo'));
+    resumo.append(identificacao, texto('span', telaCompacta.matches ? 'Detalhes' : 'Sinopse', 'sebo-sinopse-rotulo'));
     descricao.append(resumo, texto('p', sinopse, 'sebo-sinopse'));
     item.append(descricao);
 
     const edicoes = document.createElement('div');
     edicoes.className = 'sebo-edicoes';
     edicoes.append(...exemplares.map(exemplar => criarExemplar(titulo, autor, exemplar)));
-    item.append(edicoes);
+    if (telaCompacta.matches) descricao.append(edicoes);
+    else item.append(edicoes);
     return item;
   }
 
@@ -117,6 +131,12 @@
   genero.addEventListener('change', filtrar);
   anterior.addEventListener('click', () => mudarPagina(-1));
   proxima.addEventListener('click', () => mudarPagina(1));
+  telaCompacta.addEventListener('change', evento => {
+    const primeiraObra = pagina * porPagina;
+    porPagina = evento.matches ? 3 : 6;
+    pagina = Math.floor(primeiraObra / porPagina);
+    renderizar();
+  });
   renderizar();
   catalogo.hidden = false;
   document.getElementById('sebo-contato').hidden = true;
