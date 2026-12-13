@@ -8,11 +8,11 @@
   <title>Simbicult | Literatura brasileira</title>
   <link rel="icon" href="simbolo.webp">
   <link rel="stylesheet" href="style.css?v=246c7d03">
-  <link rel="stylesheet" href="sebo.css?v=3439bf6f">
+  <link rel="stylesheet" href="sebo.css?v=105162fd">
   <script src="conteudo.js" defer></script>
   <script src="site.js?v=ba3c5f91" defer></script>
-  <script src="sebo-catalogo.js?v=c5f304a8" defer></script>
-  <script src="sebo.js?v=0b8e0020" defer></script>
+  <script src="sebo-catalogo.js?v=70456991" defer></script>
+  <script src="sebo.js?v=48930e2c" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -127,13 +127,24 @@
             <p>Explore os livros usados do Sebo Simbiose. Consulte a disponibilidade e combine a compra pelo WhatsApp.</p>
           </div>
           <div id="sebo-catalogo" class="sebo-catalogo" hidden>
-            <div class="sebo-pesquisa">
-              <label for="sebo-busca">Buscar no catálogo</label>
-              <input id="sebo-busca" type="search" placeholder="Título ou autor" autocomplete="off">
+            <div class="sebo-filtros">
+              <div>
+                <label for="sebo-genero">Gênero</label>
+                <select id="sebo-genero" aria-controls="sebo-lista">
+                  <option value="">Todos os gêneros</option>
+                </select>
+              </div>
+              <div>
+                <label for="sebo-busca">Buscar no catálogo</label>
+                <input id="sebo-busca" type="search" placeholder="Título ou autor" autocomplete="off">
+              </div>
             </div>
-            <p id="sebo-status" class="sebo-status" role="status"></p>
+            <p id="sebo-status" class="sebo-status" role="status" tabindex="-1"></p>
             <ul id="sebo-lista" class="sebo-lista" role="list" aria-label="Livros do sebo"></ul>
-            <button id="sebo-mais" class="button sebo-mais" type="button" hidden>Ver mais livros</button>
+            <nav id="sebo-paginacao" class="sebo-paginacao" aria-label="Páginas do catálogo" hidden>
+              <button id="sebo-anterior" class="button" type="button" aria-controls="sebo-lista">Anterior</button>
+              <button id="sebo-proxima" class="button" type="button" aria-controls="sebo-lista">Próxima</button>
+            </nav>
           </div>
           <p id="sebo-contato">Consulte o acervo pelo <a href="https://wa.me/5584987198732" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
         </div>
